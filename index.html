@@ -4,19 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VOID Client — Minecraft</title>
+
+<title>Echo Client — Nowy wymiar Minecraft</title>
+<meta name="description" content="Echo Client — nowoczesny klient Minecraft. Poznaj nowy wymiar rozgrywki.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
-    --bg: #090909;
-    --surface: #111111;
-    --surface2: #171717;
-    --white: #f2f2f2;
-    --muted: #858585;
-    --border: rgba(255,255,255,.09);
+    --bg: #090a0c;
+    --surface: #101114;
+    --surface2: #16171b;
+    --white: #f0f0f2;
+    --muted: #85868d;
+    --border: rgba(255,255,255,.085);
+    --accent: #d7d9df;
 }
 
 * {
@@ -27,6 +31,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
@@ -36,59 +41,93 @@ body {
     overflow-x: hidden;
 }
 
-/* BACKGROUND */
+a {
+    -webkit-tap-highlight-color: transparent;
+}
 
-body::before {
-    content: "";
+/* TŁO */
+
+.background-glow {
     position: fixed;
     width: 650px;
     height: 650px;
-    background: rgba(180,180,180,.055);
-    filter: blur(150px);
-    border-radius: 50%;
-    top: -300px;
+    top: -350px;
     left: 50%;
     transform: translateX(-50%);
+    background: rgba(190,195,210,.10);
+    filter: blur(150px);
+    border-radius: 50%;
     pointer-events: none;
     z-index: -1;
 }
 
-/* NAVBAR */
+.grid-background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+    background-size: 65px 65px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+/* NAWIGACJA */
 
 nav {
     position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
-    padding: 22px 9%;
+    padding: 20px 9%;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    background: rgba(9,9,9,.7);
+    justify-content: space-between;
+    background: rgba(9,10,12,.78);
     backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border);
     z-index: 100;
 }
 
 .logo {
-    font-size: 21px;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 19px;
     font-weight: 900;
     letter-spacing: 3px;
 }
 
+.logo-mark {
+    width: 29px;
+    height: 29px;
+    border: 1px solid #aaaeb7;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    transform: rotate(45deg);
+}
+
+.logo-mark span {
+    transform: rotate(-45deg);
+    font-size: 15px;
+}
+
 .logo span {
-    color: #777;
+    color: #777b84;
 }
 
 .nav-links {
     display: flex;
-    gap: 35px;
+    gap: 32px;
     list-style: none;
 }
 
 .nav-links a {
-    color: #999;
     text-decoration: none;
-    font-size: 13px;
+    color: #909198;
+    font-size: 12px;
     transition: .3s;
 }
 
@@ -96,20 +135,34 @@ nav {
     color: white;
 }
 
-.nav-button {
-    padding: 11px 20px;
-    background: #ededed;
-    color: #111;
-    border-radius: 6px;
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-discord {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #e6e7eb;
+    color: #101114;
     text-decoration: none;
-    font-size: 12px;
+    padding: 11px 17px;
+    border-radius: 6px;
+    font-size: 11px;
     font-weight: 800;
     transition: .3s;
 }
 
-.nav-button:hover {
+.nav-discord:hover {
     background: white;
     transform: translateY(-2px);
+}
+
+.nav-discord img {
+    width: 17px;
+    height: 17px;
 }
 
 /* HERO */
@@ -118,169 +171,202 @@ nav {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 140px 20px 100px;
+    padding: 140px 20px 110px;
     position: relative;
 }
 
 .status {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 9px 16px;
-    border: 1px solid var(--border);
+    gap: 10px;
+    padding: 10px 17px;
     background: rgba(255,255,255,.035);
+    border: 1px solid var(--border);
     border-radius: 30px;
-    color: #aaa;
-    font-size: 11px;
-    letter-spacing: 1px;
+    color: #aaaeb5;
+    font-size: 10px;
+    letter-spacing: 2px;
     animation: fadeUp .8s ease both;
 }
 
-.dot {
+.status-dot {
     width: 7px;
     height: 7px;
-    background: #bdbdbd;
+    background: #c9cbd1;
     border-radius: 50%;
     box-shadow: 0 0 12px #aaa;
 }
 
 .hero h1 {
-    font-size: clamp(65px, 12vw, 130px);
+    font-size: clamp(75px, 13vw, 145px);
     font-weight: 900;
-    letter-spacing: -9px;
-    margin-top: 30px;
-    background: linear-gradient(180deg, #fff 20%, #666 100%);
+    letter-spacing: -11px;
+    line-height: 1;
+    margin-top: 35px;
+    background: linear-gradient(180deg, #fff 15%, #777b84 100%);
     -webkit-background-clip: text;
     color: transparent;
     animation: fadeUp 1s ease both;
 }
 
+.hero-subtitle {
+    color: #b0b1b8;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    margin-top: 13px;
+    animation: fadeUp 1.1s ease both;
+}
+
 .hero p {
     color: var(--muted);
     max-width: 470px;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.9;
-    margin-top: 15px;
+    margin-top: 22px;
     animation: fadeUp 1.2s ease both;
 }
 
 .hero-buttons {
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: 13px;
     margin-top: 35px;
-    animation: fadeUp 1.4s ease both;
+    animation: fadeUp 1.3s ease both;
 }
 
 .btn {
-    padding: 15px 27px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    padding: 15px 25px;
     border-radius: 6px;
-    text-decoration: none;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
+    text-decoration: none;
     transition: .3s;
 }
 
-.primary {
-    background: #ededed;
-    color: #111;
+.btn-primary {
+    background: #e9e9eb;
+    color: #111216;
 }
 
-.secondary {
+.btn-secondary {
+    background: rgba(255,255,255,.035);
     color: #ddd;
     border: 1px solid var(--border);
-    background: rgba(255,255,255,.03);
 }
 
 .btn:hover {
     transform: translateY(-4px);
-    filter: brightness(1.15);
+    filter: brightness(1.13);
 }
 
-.scroll {
+.btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+.scroll-indicator {
     position: absolute;
     bottom: 35px;
-    color: #555;
-    font-size: 10px;
+    font-size: 9px;
+    color: #62646b;
     letter-spacing: 3px;
 }
 
-/* GENERAL */
+/* OGÓLNE SEKCJE */
 
 section {
     padding: 110px 9%;
 }
 
 .section-label {
-    color: #777;
-    font-size: 11px;
+    color: #777b84;
+    font-size: 10px;
     letter-spacing: 3px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 .section-title {
-    font-size: clamp(32px, 5vw, 52px);
-    letter-spacing: -2px;
+    font-size: clamp(35px, 5vw, 54px);
     font-weight: 800;
+    letter-spacing: -2.5px;
+    line-height: 1.15;
 }
 
 .section-desc {
     color: var(--muted);
     font-size: 13px;
-    line-height: 1.8;
-    margin-top: 15px;
-    max-width: 450px;
+    line-height: 1.9;
+    max-width: 440px;
+    margin-top: 18px;
 }
 
-/* FEATURES */
+/* FUNKCJE */
 
 .features {
-    background: linear-gradient(180deg, transparent, #101010 30%, #101010 80%, transparent);
+    background: linear-gradient(
+        180deg,
+        transparent,
+        #101114 20%,
+        #101114 85%,
+        transparent
+    );
 }
 
 .feature-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
+    gap: 16px;
     margin-top: 55px;
 }
 
 .feature {
-    background: linear-gradient(145deg, #171717, #101010);
+    padding: 33px 28px;
+    background: linear-gradient(145deg, #18191d, #111215);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 35px 28px;
+    border-radius: 11px;
     transition: .4s;
 }
 
 .feature:hover {
     transform: translateY(-7px);
-    border-color: rgba(255,255,255,.3);
-    background: #1b1b1b;
+    border-color: rgba(255,255,255,.23);
+    background: #1b1c21;
 }
 
 .feature-icon {
-    width: 42px;
-    height: 42px;
+    width: 45px;
+    height: 45px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.045);
     display: grid;
     place-items: center;
-    background: #252525;
-    border-radius: 9px;
-    font-size: 18px;
-    margin-bottom: 25px;
+    border-radius: 10px;
+    margin-bottom: 28px;
+}
+
+.feature-icon svg {
+    width: 21px;
+    height: 21px;
+    stroke: #dedfe4;
 }
 
 .feature h3 {
-    font-size: 16px;
+    font-size: 15px;
     margin-bottom: 12px;
 }
 
 .feature p {
     color: var(--muted);
     font-size: 12px;
-    line-height: 1.8;
+    line-height: 1.9;
 }
 
 /* SHOWCASE */
@@ -289,55 +375,115 @@ section {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 70px;
+    gap: 75px;
 }
 
 .preview {
-    min-height: 330px;
-    border-radius: 15px;
-    border: 1px solid var(--border);
-    background:
-        radial-gradient(ellipse at 50% 40%, #333 0%, #171717 35%, #0c0c0c 75%);
+    min-height: 340px;
+    position: relative;
+    overflow: hidden;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
-    position: relative;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    background:
+        radial-gradient(ellipse at center, #303138 0%, #17181d 40%, #0c0d10 85%);
+}
+
+.preview::before {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255,255,255,.14);
+    transform: rotate(45deg);
+    animation: rotate 18s linear infinite;
 }
 
 .preview::after {
-    content: "VOID";
-    font-size: clamp(65px, 10vw, 115px);
-    font-weight: 900;
-    letter-spacing: -8px;
-    color: rgba(255,255,255,.09);
-    animation: float 5s ease-in-out infinite;
+    content: "";
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    border: 1px solid rgba(255,255,255,.22);
+    transform: rotate(45deg);
+    animation: rotate 13s linear infinite reverse;
 }
 
-/* DOWNLOAD */
+.preview-logo {
+    font-size: 55px;
+    font-weight: 900;
+    letter-spacing: -5px;
+    color: #dedfe3;
+    z-index: 2;
+}
 
-.download {
+/* DISCORD */
+
+.discord-section {
     text-align: center;
-    background: linear-gradient(180deg, transparent, #141414);
+    background: linear-gradient(180deg, transparent, #141519);
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
 }
 
-.download h2 {
-    font-size: clamp(38px, 7vw, 65px);
-    letter-spacing: -3px;
+.discord-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 28px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: rgba(255,255,255,.045);
 }
 
-.download p {
+.discord-icon img {
+    width: 100%;
+    height: 100%;
+}
+
+.discord-section h2 {
+    font-size: clamp(34px, 6vw, 55px);
+    letter-spacing: -2px;
+}
+
+.discord-section p {
     color: var(--muted);
     font-size: 13px;
-    margin: 20px auto 30px;
+    line-height: 1.9;
+    margin: 18px auto 28px;
+}
+
+.discord-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 25px;
+    background: #e7e8eb;
+    color: #111216;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 6px;
+    transition: .3s;
+}
+
+.discord-button:hover {
+    transform: translateY(-4px);
+    background: white;
+    box-shadow: 0 12px 35px rgba(255,255,255,.08);
+}
+
+.discord-button img {
+    width: 19px;
+    height: 19px;
 }
 
 /* CHANGELOG */
 
 .changelog {
-    max-width: 800px;
+    max-width: 850px;
     margin: auto;
 }
 
@@ -346,7 +492,7 @@ section {
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    padding: 24px 0;
+    padding: 25px 0;
     border-bottom: 1px solid var(--border);
 }
 
@@ -355,37 +501,44 @@ section {
 }
 
 .update p {
-    color: var(--muted);
     font-size: 12px;
-    margin-top: 7px;
+    color: var(--muted);
+    margin-top: 8px;
 }
 
 .version {
-    color: #aaa;
-    background: #202020;
+    padding: 8px 12px;
+    background: #1c1d22;
     border: 1px solid var(--border);
-    padding: 7px 12px;
+    color: #c7c8ce;
     border-radius: 5px;
     font-size: 10px;
 }
 
-/* FOOTER */
+/* STOPKA */
 
 footer {
     padding: 35px 9%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    color: #555;
-    font-size: 11px;
+    gap: 20px;
+    color: #64666e;
+    font-size: 10px;
+    border-top: 1px solid var(--border);
 }
 
 footer a {
-    color: #999;
+    color: #aaa;
     text-decoration: none;
+    transition: .3s;
 }
 
-/* ANIMATIONS */
+footer a:hover {
+    color: white;
+}
+
+/* ANIMACJE */
 
 @keyframes fadeUp {
     from {
@@ -398,15 +551,15 @@ footer a {
     }
 }
 
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
+@keyframes rotate {
+    from { transform: rotate(45deg); }
+    to { transform: rotate(405deg); }
 }
 
 .reveal {
     opacity: 0;
-    transform: translateY(30px);
-    transition: .8s ease;
+    transform: translateY(28px);
+    transition: opacity .8s ease, transform .8s ease;
 }
 
 .reveal.active {
@@ -416,9 +569,9 @@ footer a {
 
 /* MOBILE */
 
-@media(max-width: 750px) {
+@media(max-width: 800px) {
     nav {
-        padding: 18px 6%;
+        padding: 17px 6%;
     }
 
     .nav-links {
@@ -426,11 +579,11 @@ footer a {
     }
 
     section {
-        padding: 80px 7%;
+        padding: 85px 7%;
     }
 
     .hero h1 {
-        letter-spacing: -5px;
+        letter-spacing: -6px;
     }
 
     .feature-grid {
@@ -439,17 +592,37 @@ footer a {
 
     .showcase {
         grid-template-columns: 1fr;
-        gap: 35px;
+        gap: 40px;
     }
 
     .preview {
-        min-height: 230px;
+        min-height: 260px;
     }
 
     footer {
         flex-direction: column;
-        gap: 15px;
         text-align: center;
+    }
+}
+
+@media(max-width: 450px) {
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        max-width: 270px;
+    }
+
+    .hero-subtitle {
+        letter-spacing: 3px;
+        font-size: 12px;
+    }
+
+    .nav-discord {
+        padding: 10px 12px;
     }
 }
 
@@ -459,23 +632,44 @@ footer a {
         transition-duration: .01ms !important;
         scroll-behavior: auto !important;
     }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<div class="background-glow"></div>
+<div class="grid-background"></div>
+
+<!-- NAWIGACJA -->
+
 <nav>
-    <div class="logo">V<span>OID</span></div>
+    <a href="#home" class="logo" style="text-decoration:none;color:white;">
+        <div class="logo-mark"><span>E</span></div>
+        ECHO<span>CLIENT</span>
+    </a>
 
     <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#showcase">Showcase</a></li>
-        <li><a href="#updates">Updates</a></li>
+        <li><a href="#home">Strona główna</a></li>
+        <li><a href="#features">Funkcje</a></li>
+        <li><a href="#showcase">O projekcie</a></li>
+        <li><a href="#updates">Aktualizacje</a></li>
     </ul>
 
-    <a href="#download" class="nav-button">DOWNLOAD</a>
+    <div class="nav-actions">
+        <a href="https://dc.gg/echoClient"
+           class="nav-discord"
+           target="_blank"
+           rel="noopener noreferrer">
+            <img src="https://cdn.simpleicons.org/discord/111216" alt="">
+            DISCORD
+        </a>
+    </div>
 </nav>
 
 <!-- HERO -->
@@ -483,58 +677,91 @@ footer a {
 <header class="hero" id="home">
 
     <div class="status">
-        <span class="dot"></span>
-        NEXT GENERATION MINECRAFT CLIENT
+        <span class="status-dot"></span>
+        NOWA JAKOŚĆ ROZGRYWKI
     </div>
 
-    <h1>VOID</h1>
+    <h1>ECHO</h1>
+
+    <div class="hero-subtitle">MINECRAFT CLIENT</div>
 
     <p>
-        Experience Minecraft differently.
-        A clean, modern and carefully designed client
-        built for a better gaming experience.
+        Poznaj Echo Client — nowoczesne podejście do Minecrafta.
+        Minimalistyczny design, dopracowane detale
+        i doświadczenie stworzone z myślą o Tobie.
     </p>
 
     <div class="hero-buttons">
-        <a href="#download" class="btn primary">DOWNLOAD CLIENT ↗</a>
-        <a href="#features" class="btn secondary">EXPLORE</a>
+        <a href="#download" class="btn btn-primary">
+            POBIERZ KLIENTA
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+        </a>
+
+        <a href="https://dc.gg/echoClient"
+           class="btn btn-secondary"
+           target="_blank"
+           rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <path d="M8 12h8M12 8v8"/>
+            </svg>
+            NASZ DISCORD
+        </a>
     </div>
 
-    <div class="scroll">SCROLL TO EXPLORE ↓</div>
+    <div class="scroll-indicator">PRZEWIŃ NIŻEJ ↓</div>
 
 </header>
 
-<!-- FEATURES -->
+<!-- FUNKCJE -->
 
 <section class="features" id="features">
 
     <div class="reveal">
-        <div class="section-label">01 / FEATURES</div>
-        <h2 class="section-title">Built for a better<br>experience.</h2>
+        <div class="section-label">01 / MOŻLIWOŚCI</div>
+        <h2 class="section-title">Wszystko, czego<br>potrzebujesz.</h2>
+
         <p class="section-desc">
-            Everything you need. Nothing you don't.
-            Focus on what actually matters.
+            Echo Client stawia na prostotę, wygodę
+            i dopracowane rozwiązania.
         </p>
     </div>
 
     <div class="feature-grid">
 
         <div class="feature reveal">
-            <div class="feature-icon">◈</div>
-            <h3>Clean Interface</h3>
-            <p>A minimal and intuitive interface designed with attention to every detail.</p>
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="4" y="4" width="16" height="16" rx="3"/>
+                    <path d="M9 4V2m6 2V2M9 22v-2m6 2v-2M4 9H2m2 6H2m20-6h-2m2 6h-2"/>
+                </svg>
+            </div>
+            <h3>Wydajność</h3>
+            <p>Projekt tworzony z myślą o płynności działania i wygodzie użytkowania.</p>
         </div>
 
         <div class="feature reveal">
-            <div class="feature-icon">⚡</div>
-            <h3>Performance</h3>
-            <p>Designed with performance and smooth gameplay in mind.</p>
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M12 3 3 8l9 5 9-5-9-5Z"/>
+                    <path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>
+                </svg>
+            </div>
+            <h3>Nowoczesny design</h3>
+            <p>Przejrzysty interfejs, minimalistyczna estetyka i dbałość o szczegóły.</p>
         </div>
 
         <div class="feature reveal">
-            <div class="feature-icon">✧</div>
-            <h3>Customization</h3>
-            <p>Make your experience feel like your own with customizable options.</p>
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3 2"/>
+                </svg>
+            </div>
+            <h3>Wygoda</h3>
+            <p>Najważniejsze elementy w jednym miejscu. Bez zbędnego chaosu.</p>
         </div>
 
     </div>
@@ -545,68 +772,108 @@ footer a {
 
 <section class="showcase" id="showcase">
 
-    <div class="preview reveal"></div>
+    <div class="preview reveal">
+        <div class="preview-logo">ECHO</div>
+    </div>
 
     <div class="reveal">
-        <div class="section-label">02 / SHOWCASE</div>
-        <h2 class="section-title">Simplicity is<br>the ultimate form.</h2>
+        <div class="section-label">02 / O PROJEKCIE</div>
+
+        <h2 class="section-title">
+            Mniej chaosu.<br>
+            Więcej możliwości.
+        </h2>
+
         <p class="section-desc">
-            Every element has its purpose.
-            No unnecessary distractions.
-            Just a carefully crafted Minecraft experience.
+            Echo Client to projekt, w którym liczy się
+            każdy szczegół. Od wyglądu interfejsu
+            po codzienne korzystanie z klienta.
+            Naszym celem jest stworzenie
+            wyjątkowego doświadczenia Minecraft.
         </p>
     </div>
 
 </section>
 
-<!-- DOWNLOAD -->
+<!-- POBIERANIE -->
 
-<section class="download" id="download">
+<section class="discord-section" id="download">
 
     <div class="reveal">
-        <div class="section-label">03 / GET STARTED</div>
-        <h2>Ready to enter VOID?</h2>
-        <p>Your next Minecraft experience starts here.</p>
+        <div class="section-label">03 / DOŁĄCZ DO ECHO</div>
 
-        <a href="#" class="btn primary">DOWNLOAD NOW ↗</a>
+        <h2>Gotowy na Echo?</h2>
+
+        <p>
+            Dołącz do naszej społeczności na Discordzie,
+            poznaj projekt i sprawdź najnowsze informacje
+            dotyczące klienta.
+        </p>
+
+        <a href="https://dc.gg/echoClient"
+           class="discord-button"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <img src="https://cdn.simpleicons.org/discord/111216" alt="">
+
+            DOŁĄCZ DO DISCORDA
+
+            <svg width="15" height="15" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M7 17 17 7M7 7h10v10"/>
+            </svg>
+        </a>
     </div>
 
 </section>
 
-<!-- UPDATES -->
+<!-- AKTUALIZACJE -->
 
 <section id="updates">
 
     <div class="changelog reveal">
 
-        <div class="section-label">04 / CHANGELOG</div>
-        <h2 class="section-title">Latest updates.</h2>
+        <div class="section-label">04 / INFORMACJE</div>
+
+        <h2 class="section-title">Aktualizacje.</h2>
+
+        <p class="section-desc">
+            Najnowsze informacje o rozwoju Echo Client.
+        </p>
 
         <div class="update">
             <div>
-                <h3>Initial Release</h3>
-                <p>Welcome to the beginning of VOID.</p>
+                <h3>Premiera strony internetowej</h3>
+                <p>Przedstawiamy oficjalną stronę Echo Client.</p>
             </div>
             <span class="version">v1.0.0</span>
         </div>
 
         <div class="update">
             <div>
-                <h3>Website Launch</h3>
-                <p>Introducing the new VOID website.</p>
+                <h3>Rozpoczęcie projektu</h3>
+                <p>Początek rozwoju Echo Client.</p>
             </div>
-            <span class="version">v0.9.0</span>
+            <span class="version">v0.1.0</span>
         </div>
 
     </div>
 
 </section>
 
-<!-- FOOTER -->
+<!-- STOPKA -->
 
 <footer>
-    <div>© 2026 VOID CLIENT. ALL RIGHTS RESERVED.</div>
-    <div>NOT AN OFFICIAL MINECRAFT PRODUCT.</div>
+    <div>© 2026 ECHO CLIENT. WSZELKIE PRAWA ZASTRZEŻONE.</div>
+
+    <a href="https://dc.gg/echoClient"
+       target="_blank"
+       rel="noopener noreferrer">
+        NASZ DISCORD ↗
+    </a>
+
+    <div>PROJEKT NIE JEST POWIĄZANY Z MOJANG ANI MICROSOFT.</div>
 </footer>
 
 <script>
@@ -618,7 +885,7 @@ const observer = new IntersectionObserver((entries) => {
         }
     });
 }, {
-    threshold: 0.15
+    threshold: 0.13
 });
 
 document.querySelectorAll('.reveal').forEach(element => {
