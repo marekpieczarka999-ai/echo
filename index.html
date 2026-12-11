@@ -1,11 +1,630 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="UTF-8">
-  <title>EchoClient</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOID Client — Minecraft</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090909;
+    --surface: #111111;
+    --surface2: #171717;
+    --white: #f2f2f2;
+    --muted: #858585;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 650px;
+    height: 650px;
+    background: rgba(180,180,180,.055);
+    filter: blur(150px);
+    border-radius: 50%;
+    top: -300px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* NAVBAR */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 22px 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(9,9,9,.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #777;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #999;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-button {
+    padding: 11px 20px;
+    background: #ededed;
+    color: #111;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.nav-button:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 140px 20px 100px;
+    position: relative;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.035);
+    border-radius: 30px;
+    color: #aaa;
+    font-size: 11px;
+    letter-spacing: 1px;
+    animation: fadeUp .8s ease both;
+}
+
+.dot {
+    width: 7px;
+    height: 7px;
+    background: #bdbdbd;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #aaa;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 12vw, 130px);
+    font-weight: 900;
+    letter-spacing: -9px;
+    margin-top: 30px;
+    background: linear-gradient(180deg, #fff 20%, #666 100%);
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: fadeUp 1s ease both;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 470px;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 15px;
+    animation: fadeUp 1.2s ease both;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 35px;
+    animation: fadeUp 1.4s ease both;
+}
+
+.btn {
+    padding: 15px 27px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.primary {
+    background: #ededed;
+    color: #111;
+}
+
+.secondary {
+    color: #ddd;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.03);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.15);
+}
+
+.scroll {
+    position: absolute;
+    bottom: 35px;
+    color: #555;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+/* GENERAL */
+
+section {
+    padding: 110px 9%;
+}
+
+.section-label {
+    color: #777;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    font-size: clamp(32px, 5vw, 52px);
+    letter-spacing: -2px;
+    font-weight: 800;
+}
+
+.section-desc {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 15px;
+    max-width: 450px;
+}
+
+/* FEATURES */
+
+.features {
+    background: linear-gradient(180deg, transparent, #101010 30%, #101010 80%, transparent);
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 55px;
+}
+
+.feature {
+    background: linear-gradient(145deg, #171717, #101010);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 35px 28px;
+    transition: .4s;
+}
+
+.feature:hover {
+    transform: translateY(-7px);
+    border-color: rgba(255,255,255,.3);
+    background: #1b1b1b;
+}
+
+.feature-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #252525;
+    border-radius: 9px;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.feature h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* SHOWCASE */
+
+.showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 70px;
+}
+
+.preview {
+    min-height: 330px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    background:
+        radial-gradient(ellipse at 50% 40%, #333 0%, #171717 35%, #0c0c0c 75%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.preview::after {
+    content: "VOID";
+    font-size: clamp(65px, 10vw, 115px);
+    font-weight: 900;
+    letter-spacing: -8px;
+    color: rgba(255,255,255,.09);
+    animation: float 5s ease-in-out infinite;
+}
+
+/* DOWNLOAD */
+
+.download {
+    text-align: center;
+    background: linear-gradient(180deg, transparent, #141414);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.download h2 {
+    font-size: clamp(38px, 7vw, 65px);
+    letter-spacing: -3px;
+}
+
+.download p {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 20px auto 30px;
+}
+
+/* CHANGELOG */
+
+.changelog {
+    max-width: 800px;
+    margin: auto;
+}
+
+.update {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.update h3 {
+    font-size: 14px;
+}
+
+.update p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.version {
+    color: #aaa;
+    background: #202020;
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 9%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #555;
+    font-size: 11px;
+}
+
+footer a {
+    color: #999;
+    text-decoration: none;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+    nav {
+        padding: 18px 6%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    section {
+        padding: 80px 7%;
+    }
+
+    .hero h1 {
+        letter-spacing: -5px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .showcase {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .preview {
+        min-height: 230px;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
 </head>
+
 <body>
-  <h1>Witaj na EchoClient!</h1>
-  <p>Moja darmowa strona działa!</p>
+
+<nav>
+    <div class="logo">V<span>OID</span></div>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#showcase">Showcase</a></li>
+        <li><a href="#updates">Updates</a></li>
+    </ul>
+
+    <a href="#download" class="nav-button">DOWNLOAD</a>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+
+    <div class="status">
+        <span class="dot"></span>
+        NEXT GENERATION MINECRAFT CLIENT
+    </div>
+
+    <h1>VOID</h1>
+
+    <p>
+        Experience Minecraft differently.
+        A clean, modern and carefully designed client
+        built for a better gaming experience.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#download" class="btn primary">DOWNLOAD CLIENT ↗</a>
+        <a href="#features" class="btn secondary">EXPLORE</a>
+    </div>
+
+    <div class="scroll">SCROLL TO EXPLORE ↓</div>
+
+</header>
+
+<!-- FEATURES -->
+
+<section class="features" id="features">
+
+    <div class="reveal">
+        <div class="section-label">01 / FEATURES</div>
+        <h2 class="section-title">Built for a better<br>experience.</h2>
+        <p class="section-desc">
+            Everything you need. Nothing you don't.
+            Focus on what actually matters.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature reveal">
+            <div class="feature-icon">◈</div>
+            <h3>Clean Interface</h3>
+            <p>A minimal and intuitive interface designed with attention to every detail.</p>
+        </div>
+
+        <div class="feature reveal">
+            <div class="feature-icon">⚡</div>
+            <h3>Performance</h3>
+            <p>Designed with performance and smooth gameplay in mind.</p>
+        </div>
+
+        <div class="feature reveal">
+            <div class="feature-icon">✧</div>
+            <h3>Customization</h3>
+            <p>Make your experience feel like your own with customizable options.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SHOWCASE -->
+
+<section class="showcase" id="showcase">
+
+    <div class="preview reveal"></div>
+
+    <div class="reveal">
+        <div class="section-label">02 / SHOWCASE</div>
+        <h2 class="section-title">Simplicity is<br>the ultimate form.</h2>
+        <p class="section-desc">
+            Every element has its purpose.
+            No unnecessary distractions.
+            Just a carefully crafted Minecraft experience.
+        </p>
+    </div>
+
+</section>
+
+<!-- DOWNLOAD -->
+
+<section class="download" id="download">
+
+    <div class="reveal">
+        <div class="section-label">03 / GET STARTED</div>
+        <h2>Ready to enter VOID?</h2>
+        <p>Your next Minecraft experience starts here.</p>
+
+        <a href="#" class="btn primary">DOWNLOAD NOW ↗</a>
+    </div>
+
+</section>
+
+<!-- UPDATES -->
+
+<section id="updates">
+
+    <div class="changelog reveal">
+
+        <div class="section-label">04 / CHANGELOG</div>
+        <h2 class="section-title">Latest updates.</h2>
+
+        <div class="update">
+            <div>
+                <h3>Initial Release</h3>
+                <p>Welcome to the beginning of VOID.</p>
+            </div>
+            <span class="version">v1.0.0</span>
+        </div>
+
+        <div class="update">
+            <div>
+                <h3>Website Launch</h3>
+                <p>Introducing the new VOID website.</p>
+            </div>
+            <span class="version">v0.9.0</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div>© 2026 VOID CLIENT. ALL RIGHTS RESERVED.</div>
+    <div>NOT AN OFFICIAL MINECRAFT PRODUCT.</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+</script>
+
 </body>
 </html>
